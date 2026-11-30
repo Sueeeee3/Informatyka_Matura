@@ -49,5 +49,41 @@ for (const string& x : Palindromy){ //And write out the answer! :D
   +*++*oo*++*+
   +o++oooo++o+   */
 }
+
+
+/* 
+ZADANIE 2.2
+W pliku symbole.txt szukamy „kwadratów” złożonych z dziewięciu sąsiadujących
+identycznych symboli:
++ + +     o o o     * * *
++ + + lub o o o lub * * *
++ + +     o o o     * * *
+Podaj, ile takich kwadratów występuje w pliku symbole.txt. Jeżeli w pliku występuje
+jeden taki kwadrat, podaj numer wiersza i numer pozycji w wierszu (licząc od 1) jego
+środkowego pola. Jeżeli jest więcej takich kwadratów, podaj numer wiersza i numer pozycji
+w wierszu dla środkowego pola każdego z nich. 
+*/
+
+vector<pair <int,int>> SCords; //Make a pair that holds both row and column
+int kwadraty=0; //Number of squares
+for (int j=0; j<(symbole.size()-2);j++){ //Outer loop (-2 since we check it later)
+	for (int i=0; i<10; i++){ //Inner loop (Same as with j)
+		if (symbole[j][i]== symbole[j][i+1] && symbole[j][i] ==symbole[j][i+2]){ //Check first row
+			if (symbole[j][i]==symbole[j+1][i] && symbole[j+1][i]== symbole[j+1][i+1] && symbole[j+1][i] == symbole[j+1][i+2]){ //Check if same char in the second row
+				if (symbole[j][i]== symbole[j+2][i] && symbole[j+2][i]== symbole[j+2][i+1] && symbole[j+2][i]==symbole[j+2][i+2]){ //Same here
+					kwadraty+=1; //And if all of them are the same then its a square
+					SCords.push_back({j+2,i+2}); //Add its cords in (+2 since its +1 for the middle and +1 so the row/coulm starts from 1 instead of 0
+				}
+			}
+		}
+	}
 }
 
+cout<< kwadraty <<" ";
+for ( auto x : SCords){  //Auto to go through pairs
+	cout<< x.first << " i " << x.second << " ; "; //first is first result, second is well, second
+}
+/* ANSWER
+3 399 i 5 ; 546 i 2 ; 630 i 11 ;
+*/
+}
